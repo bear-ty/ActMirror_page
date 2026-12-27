@@ -10,7 +10,9 @@
 <meta property="og:title" content="ActMirror — From one video to an editable 3D workspace">
 <meta property="og:description" content="Inspect a grasp from another angle, edit the scene or reuse object motion in robot simulation.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="media/share.jpg">
+<link rel="canonical" href="https://bear-ty.github.io/ActMirror_page/">
+<meta property="og:url" content="https://bear-ty.github.io/ActMirror_page/">
+<meta property="og:image" content="https://bear-ty.github.io/ActMirror_page/media/share.jpg">
 <meta property="og:image:alt" content="A mobile dual-arm robot tilts a pitcher over a patterned cup in simulation.">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/touch.png">
@@ -28,6 +30,7 @@
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7.5 6-6 6 6 6M16.5 6l6 6-6 6M14 3l-4 18"/></symbol>
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM13 3v6h6M8 13h7M8 17h5"/></symbol>
 <symbol id="i-grip" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
 <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.8 11a8.7 8.7 0 1 1 2.6 7.6M3.5 4.5v6.8H10"/></symbol>
@@ -50,7 +53,7 @@
 <a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html" rel="noopener noreferrer" target="_blank">Xun Cao</a>
 </div>
 <p class="school">School of Electronic Science and Engineering,<br> Nanjing University</p>
-<div class="papers"><a href="files/paper.pdf" class="btn primary" target="_blank" rel="noopener"><i data-icon="pdf"></i>Paper</a><a href="files/supplement.pdf" target="_blank" class="btn" rel="noopener">Supplement <i data-icon="go"></i></a></div>
+<div class="papers"><a href="files/paper.pdf" class="btn primary" target="_blank" rel="noopener"><i data-icon="pdf"></i>Paper</a><a href="https://github.com/bear-ty/ActMirror" class="btn" target="_blank" rel="noopener"><i data-icon="code"></i>Code</a><a href="files/supplement.pdf" target="_blank" class="btn" rel="noopener">Supplement <i data-icon="go"></i></a></div>
 </div>
 <div class="silver"><div class="hero">
 <video id="hero" muted playsinline loop preload="none" poster="media/tilt.jpg" data-clip="tilt" data-rate=".5" aria-label="Simulated dual-arm robot aligning the pitcher with the cup"></video>
@@ -167,7 +170,7 @@
 </main>
 <footer><div class="wrap">
 <div class="foot"><a class="logo" href="#top"><img src="media/mark.svg" alt="" width="33" height="33">ActMirror</a>
-<a href="files/paper.pdf" target="_blank" rel="noopener">Paper <i data-icon="go"></i></a><a href="files/supplement.pdf" target="_blank" rel="noopener">Supplement <i data-icon="go"></i></a>
+<a href="files/paper.pdf" target="_blank" rel="noopener">Paper <i data-icon="go"></i></a><a href="https://github.com/bear-ty/ActMirror" target="_blank" rel="noopener">Code <i data-icon="go"></i></a><a href="files/supplement.pdf" target="_blank" rel="noopener">Supplement <i data-icon="go"></i></a>
 <button data-film>Watch film <i data-icon="play"></i></button></div>
 <div class="resources">
 <details id="citation"><summary>Cite ActMirror<i data-icon="plus"></i></summary>
@@ -176,6 +179,7 @@
   title  = {{ActMirror}: An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video},
   author = {Tianyu Xiong and Yi Lu and Qiu Shen and Xun Cao},
   year   = {2026},
+  url    = {https://bear-ty.github.io/ActMirror_page/},
   note   = {Technical report, Nanjing University}
 }</pre>
 </details>
@@ -192,6 +196,7 @@
 <p>HOT3D images from Meta Platforms Technologies, LLC were rectified, cropped, labeled and paired with rendered views. The sequence images and our adaptations of them retain <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Evaluation uses hand annotations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See the <a href="https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf">dataset terms</a> for the separate object-model restrictions.</p>
 <p>We acknowledge FAH-L, Ultralytics YOLOv8, Meta’s SAM 3D Body and DINOv3, MANO, Blender and MuJoCo Menagerie. The simulations use Panda and Allegro models. See the <a href="licenses/FAH-WEIGHTS-LICENSE.txt">FAH weights license</a>, <a href="licenses/CREDITS.txt">media credits</a> and <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
 </details>
+<p class="contact"><strong>Contact</strong> <span>Tianyu Xiong</span> <a href="mailto:tianyuxiong@smail.nju.edu.cn">tianyuxiong@smail.nju.edu.cn</a></p>
 <p class="rights">© 2026 ActMirror authors. Original site code and text are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Third-party material retains its own terms.</p>
 </div></div></footer>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="bar"><h2 id="dialogTitle"></h2><button class="quit" aria-label="Close"><i data-icon="plus"></i></button></div><div id="content"></div></dialog>

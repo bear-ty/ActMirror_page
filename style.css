@@ -452,3 +452,26 @@ dialog.theater{width:100vw;max-width:100vw;border-radius:0}
 .rights{margin:0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);line-height:1.6}
 .rights a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){#bibentry{font-size:12px;padding:12px}.citeline,.roadmap{font-size:14px}}
+
+.contact{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;padding:21px 0;font-size:15px;line-height:1.55}
+.contact strong{font-weight:600}
+.contact span{color:var(--dim)}
+.contact a{color:var(--sea);text-underline-offset:4px;overflow-wrap:anywhere}
+.contact a:hover,.contact a:focus-visible{text-decoration:underline}
+.papers .btn{white-space:nowrap}
+@media(max-width:1120px){.papers{gap:8px}.papers .btn{padding-inline:14px;gap:6px}}
+@media(max-width:440px){.papers{gap:6px}.papers .btn{font-size:14px;gap:5px;padding-inline:11px}.papers .btn .i{width:15px;height:15px}.contact{font-size:14px}}
+@media(max-width:365px){.papers .btn{padding-inline:10px;font-size:13px}.papers .btn:not(.primary) .i{display:none}}
+
+@media(max-width:460px){
+  .foot{gap:14px 18px;font-size:14px}
+  .foot>a:not(.logo) .i{display:none}
+  .foot>a:not(.logo),.foot button{white-space:nowrap}
+  .contact{gap:3px 9px}
+}
+@media(max-width:380px){
+  .foot{column-gap:14px;font-size:13.5px}
+  .foot button .i{display:none}
+  .contact a{flex-basis:100%}
+}
+@media(max-width:345px){.foot{column-gap:11px;font-size:13px}}
