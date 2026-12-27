@@ -1,0 +1,35 @@
+ActMirror | Image, recording and model credits
+Tianyu Xiong, Yi Lu, Qiu Shen and Xun Cao · Nanjing University
+
+HOT3D
+Prithviraj Banerjee et al. HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos. CVPR 2025. https://facebookresearch.github.io/hot3d/
+Provider: Meta Platforms Technologies, LLC. Agreement dated May 29, 2024.
+https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf
+
+The human RGB examples of the pitcher, desk, bowl, box, keyboard, spoon and spatula use HOT3D. Modifications include rectification, temporal selection, cropping, resizing, labels, matched renderings, split views and montage. HOT3D sequence images, and our adaptations of those images, remain under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+HOT3D hand annotations used for evaluation have separate CC BY-NC-SA 4.0 terms.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The agreement specifies modified terms for official object models, including a prohibition on sale and incorporation into products for sale. Official object model files and hand annotations are not provided here.
+
+H2O and ARCTIC
+Taein Kwon et al. H2O. ICCV 2021. https://taeinkwon.com/projects/h2o/
+The capsule examples use cropped RGB images and reconstructed views. H2O terms apply.
+Zicong Fan et al. ARCTIC. CVPR 2023. https://arctic.is.tue.mpg.de/license.html
+The paper's press example appears in the banner of Fig. 1 and the reconstructed lid plot in Fig. 3. The authors retain their own rights. No additional reuse grant is made for these sources.
+
+Hand estimation
+We credit Jinkun Cao's FAH-L and the Ultralytics YOLOv8 detector lineage. We acknowledge Meta's SAM 3D Body and DINOv3 through FAH. Built with DINOv3.
+https://github.com/noahcao/FAH
+https://github.com/ultralytics/ultralytics
+https://github.com/facebookresearch/sam-3d-body
+https://github.com/facebookresearch/dinov3
+The accompanying FAH-WEIGHTS-LICENSE.txt reproduces the model terms. We do not supply any weights. MANO by Javier Romero, Dimitrios Tzionas and Michael J. Black, Embodied Hands, ACM TOG 2017. Obtain model files independently.
+https://mano.is.tue.mpg.de/license.html
+
+Simulated execution
+MuJoCo and MuJoCo Menagerie, with the Franka Emika Panda and Wonik Allegro Hand. Assets were assembled into task scenes. The results show simulation, not physical hardware. The platform motion, controllers and policy training are downstream of reconstruction.
+https://github.com/google-deepmind/mujoco_menagerie
+See PANDA-LICENSE.txt and ALLEGRO-LICENSE.txt in this directory for the robot model notices. No robot model package is included.
+
+These materials do not imply endorsement. Third-party rights are reserved under their respective terms. A license on ActMirror software or text does not relicense third-party images, models, datasets, names or marks.

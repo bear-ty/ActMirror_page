@@ -169,9 +169,30 @@
 <div class="foot"><a class="logo" href="#top"><img src="media/mark.svg" alt="" width="33" height="33">ActMirror</a>
 <a href="files/paper.pdf" target="_blank" rel="noopener">Paper <i data-icon="go"></i></a><a href="files/supplement.pdf" target="_blank" rel="noopener">Supplement <i data-icon="go"></i></a>
 <button data-film>Watch film <i data-icon="play"></i></button></div>
-<details id="credits"><summary>Credits and demonstration sources<i data-icon="plus"></i></summary>
-<p>The desk, box and pitcher examples and the three programmed controllers use HOT3D reconstructions. The capsule sequence comes from H2O. The spatula and the two learned policies use a separate demonstration. The ActMirror results above use hand-priority guidance. The visual examples come from separate runs.</p>
-<p>Hand representations and estimates use MANO and FAH-L. Robot simulations use MuJoCo with Panda and Allegro models. See the <a href="files/paper.pdf#page=9" target="_blank" rel="noopener">paper references</a> and <a href="files/supplement.pdf#page=3" target="_blank" rel="noopener">simulation details</a> for attribution and scope.</p>
-</details></div></footer>
+<div class="resources">
+<details id="citation"><summary>Cite ActMirror<i data-icon="plus"></i></summary>
+<div class="citeline"><a href="files/ActMirror.bib" download>Download BibTeX</a><button type="button" id="copybib">Copy BibTeX</button></div>
+<pre id="bibentry" tabindex="0">@misc{xiong2026actmirror,
+  title  = {{ActMirror}: An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video},
+  author = {Tianyu Xiong and Yi Lu and Qiu Shen and Xun Cao},
+  year   = {2026},
+  note   = {Technical report, Nanjing University}
+}</pre>
+</details>
+<details id="progress"><summary>Project progress<i data-icon="plus"></i></summary>
+<ul class="roadmap">
+<li><span aria-hidden="true">✓</span><span class="sr">Available. </span>Editable scenes with synchronized hand and object motion</li>
+<li><span aria-hidden="true">✓</span><span class="sr">Available. </span>Agent tools, review workflow and a synthetic example</li>
+<li><span aria-hidden="true">✓</span><span class="sr">Demonstrated. </span>Motion reuse in MuJoCo demonstrations</li>
+<li class="next"><span aria-hidden="true">○</span><span class="sr">Planned. </span>Full-body motion reconstruction</li>
+<li class="next"><span aria-hidden="true">○</span><span class="sr">Planned. </span>Direct motion retargeting to robots by the agent</li>
+</ul></details>
+<details id="credits"><summary>Credits and licenses<i data-icon="plus"></i></summary>
+<p>We thank the creators of <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> (Banerjee et al.), <a href="https://taeinkwon.com/projects/h2o/">H2O</a> (Kwon et al.) and <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a> (Fan et al.). The capsule sequence uses H2O. The press example appears in the paper. The desk, box, pitcher, bottle and spatula use HOT3D. The ten-clip results use hand-priority guidance. The demonstrations come from separate runs.</p>
+<p>HOT3D images from Meta Platforms Technologies, LLC were rectified, cropped, labeled and paired with rendered views. The sequence images and our adaptations of them retain <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Evaluation uses hand annotations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See the <a href="https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf">dataset terms</a> for the separate object-model restrictions.</p>
+<p>We acknowledge FAH-L, Ultralytics YOLOv8, Meta’s SAM 3D Body and DINOv3, MANO, Blender and MuJoCo Menagerie. The simulations use Panda and Allegro models. See the <a href="licenses/FAH-WEIGHTS-LICENSE.txt">FAH weights license</a>, <a href="licenses/CREDITS.txt">media credits</a> and <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+</details>
+<p class="rights">© 2026 ActMirror authors. Original site code and text are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Third-party material retains its own terms.</p>
+</div></div></footer>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="bar"><h2 id="dialogTitle"></h2><button class="quit" aria-label="Close"><i data-icon="plus"></i></button></div><div id="content"></div></dialog>
 </body></html>

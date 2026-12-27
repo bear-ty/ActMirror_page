@@ -340,3 +340,21 @@ function chooseStep(i){
  }
 }
 stepBtns.forEach((b,i)=>b.onclick=()=>chooseStep(i));
+
+const copyBib=document.getElementById('copybib');
+let resetBib;
+copyBib.onclick=async()=>{
+ const entry=document.getElementById('bibentry');
+ clearTimeout(resetBib);
+ try {
+  await navigator.clipboard.writeText(entry.textContent);
+  copyBib.textContent='Copied';
+ } catch {
+  const sel=window.getSelection(),r=document.createRange();
+  r.selectNodeContents(entry);
+  sel.removeAllRanges();
+  sel.addRange(r);
+  copyBib.textContent='Text selected';
+ }
+ resetBib=setTimeout(()=>copyBib.textContent='Copy BibTeX',2300);
+};
