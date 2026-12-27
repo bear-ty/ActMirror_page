@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7fbff">
+<meta name="author" content="Tianyu Xiong, Yi Lu, Qiu Shen, Xun Cao">
+<title>ActMirror — Reconstructing manipulation scenes and actions from monocular video</title>
+<meta name="description" content="An open-ended agent reconstructs a complete, editable 3D workspace and its synchronized hand and object motion from one video.">
+<meta property="og:title" content="ActMirror — From one video to an editable 3D workspace">
+<meta property="og:description" content="Inspect a grasp from another angle, edit the scene or reuse object motion in robot simulation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/share.jpg">
+<meta property="og:image:alt" content="A mobile dual-arm robot tilts a pitcher over a patterned cup in simulation.">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/touch.png">
+<link rel="preload" as="image" href="media/tilt.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="film.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<a href="#intro" class="skip">Skip to paper</a>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM13 3v6h6M8 13h7M8 17h5"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.8 11a8.7 8.7 0 1 1 2.6 7.6M3.5 4.5v6.8H10"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<header><div class="wrap navrow">
+<a class="logo" href="#top"><img src="media/mark.svg" alt="" width="35" height="35">ActMirror</a>
+<nav id="nav" aria-label="Project"><a href="#intro">Paper</a><a href="#explore">Scenes</a><a href="#method">Method</a><a href="#robots">Robotics</a><a href="#results">Results</a></nav>
+<button class="navlink" data-film><i data-icon="play"></i>Watch film</button>
+<button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section id="intro"><div class="wrap intro">
+<div class="introtext">
+<h1><span class="title">Act<span>Mirror</span></span><span class="sr">: </span><span class="subtitle">An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video</span></h1>
+<div class="authors">
+<a href="https://bear-ty.github.io/bear_ty/" rel="noopener noreferrer" target="_blank">Tianyu Xiong</a>
+<a href="https://yeelou.github.io/" rel="noopener noreferrer" target="_blank">Yi Lu</a>
+<a href="https://shenqiu.njucite.cn/" rel="noopener noreferrer" target="_blank">Qiu Shen</a>
+<a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html" rel="noopener noreferrer" target="_blank">Xun Cao</a>
+</div>
+<p class="school">School of Electronic Science and Engineering,<br> Nanjing University</p>
+<div class="papers"><a href="files/paper.pdf" class="btn primary" target="_blank" rel="noopener"><i data-icon="pdf"></i>Paper</a><a href="files/supplement.pdf" target="_blank" class="btn" rel="noopener">Supplement <i data-icon="go"></i></a></div>
+</div>
+<div class="silver"><div class="hero">
+<video id="hero" muted playsinline loop preload="none" poster="media/tilt.jpg" data-clip="tilt" data-rate=".5" aria-label="Simulated dual-arm robot aligning the pitcher with the cup"></video>
+<span class="tag">MuJoCo simulation · ½×</span>
+<button class="watch" data-film><i data-icon="play"></i> Watch film <span>0:44</span></button>
+<button class="circle" data-controls="hero" aria-label="Play preview"><i data-icon="play"></i></button>
+</div></div>
+</div></section>
+<section id="explore" aria-label="Interactive comparison">
+<canvas id="aura" aria-hidden="true" width="10" height="5"></canvas>
+<div class="wash"></div>
+<h2 class="statement">One video, <span>an editable world.</span></h2>
+<div id="viewer">
+<video id="source" muted playsinline preload="none" data-clip="pitcher" data-rate=".5" aria-hidden="true"></video>
+<div class="facet"><div class="mirror">
+<canvas id="wipe" width="600" height="360" role="img" aria-label="Original video to the left, reconstructed view to the right"></canvas><canvas id="replica" width="600" height="360" aria-hidden="true"></canvas>
+<span class="tag left">Video</span><span class="tag right">Reconstruction</span>
+<span class="bevel"><canvas id="lens" width="16" height="360" aria-hidden="true"></canvas><span><i data-icon="grip"></i></span></span>
+<input id="divider" type="range" min="0" max="100" step=".1" value="96" aria-label="Slide to compare video and reconstruction">
+</div></div>
+<div class="dock">
+<div class="transport">
+<button data-controls="source" aria-label="Play scene"><i data-icon="play"></i></button>
+<input id="scrub" type="range" aria-label="Seek within scene" min="0" max="80" step="1" value="51">
+<output id="time" for="scrub">1.7 / 2.7 s</output>
+<select aria-label="Playback speed" id="rate"><option value=".25">¼×</option><option value=".333333">⅓×</option><option value=".5" selected>½×</option><option value="1">1×</option></select>
+</div>
+<div id="scenes" role="group" aria-label="Choose a scene"><span class="slide" aria-hidden="true"></span>
+<button aria-pressed="true" aria-label="Cup and pitcher"><img src="media/pitcher-thumb.jpg" alt="" width="36" height="36"><span>Pitcher</span></button>
+<button aria-pressed="false" aria-label="Desk objects"><img src="media/desk-thumb.jpg" alt="" width="36" height="36"><span>Desk</span></button>
+<button aria-pressed="false" aria-label="Wooden box"><img src="media/box-thumb.jpg" alt="" width="36" height="36"><span>Box</span></button>
+<button aria-pressed="false" aria-label="Spatula and can"><img src="media/spatula-thumb.jpg" alt="" width="36" height="36"><span>Spatula</span></button>
+<button aria-pressed="false" aria-label="Coffee capsule"><img src="media/capsule-thumb.jpg" alt="" width="36" height="36"><span>Capsule</span></button>
+</div></div></div>
+</section>
+<section id="method" class="tint"><div class="wrap block">
+<div class="split"><div><p class="eyebrow">Method</p><h2>A solver for each scene</h2></div>
+<p>The agent decides which motions to fit together. It can call an expert, write its own solver, then revise the geometry or code when a new view reveals an error.</p></div>
+<figure class="method">
+<div class="figure"><img src="media/fig2.webp" loading="lazy" alt="Optional skills, pose and geometry tools, and a programmable workspace support a multimodal agent. The agent checks the fit, revises it and exports an editable scene on a shared timeline."></div>
+<figcaption><span>An independent reader can reopen the scene and check the motion without running the solver.</span></figcaption>
+</figure>
+<div id="capabilities"><h3>What can each reconstruction method deliver?</h3>
+<p>Capabilities reported for the cited systems and releases in <a href="files/paper.pdf#page=3" target="_blank" rel="noopener">Table 1 of the paper</a>. Contact covers explicit geometric contact modeling, prediction or use. Task metadata links roles or phases to objects. Editing and replay require access without the solver.</p>
+<div class="legend"><span><b>✓</b> Demonstrated</span><span><b>◐</b> Restricted</span><span><b>–</b> Unreported</span></div>
+<div class="scroll" role="region" aria-label="Method capabilities. Scroll horizontally for all columns." tabindex="0">
+<table class="cap"><caption class="sr">Reconstruction capabilities of the cited methods</caption>
+<thead><tr><th scope="col">Paradigm</th><th scope="col">Geometry</th><th scope="col">Workspace</th><th scope="col">Object<br>tracks</th><th scope="col">Contact</th><th scope="col">Agent<br>coding</th><th scope="col">Task<br>metadata</th><th scope="col">Edit &amp;<br>replay</th></tr></thead>
+<tbody><tr><th scope="row">Hand recovery<small>WiLoR, HaWoR</small></th><td>Hand mesh</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td></tr>
+<tr><th scope="row">Hand and contact<small>FAH</small></th><td>Hand surface</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td></tr>
+<tr><th scope="row">Dense hand–scene<small>EgoHSI3R</small></th><td>Pointmaps</td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td></tr>
+<tr><th scope="row">Template tracking<small>WHOLE</small></th><td>Input mesh</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td></tr>
+<tr><th scope="row">Surface fitting<small>HOLD</small></th><td>Neural fields</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td></tr>
+<tr><th scope="row">Articulated tracking<small>ArtHOI</small></th><td>Part meshes</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td></tr>
+<tr><th scope="row">Generative tracking<small>AGILE</small></th><td>Textured mesh</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td></tr>
+<tr><th scope="row">Agentic refinement<small>HOI-GPT</small></th><td>Fixed proxy</td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td><td class="unreported"><span aria-hidden="true">–</span><span class="sr">Unreported</span></td></tr>
+<tr><th scope="row">HOI programming<small>CodeHOI</small></th><td>Physical model</td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td><td class="partial"><span aria-hidden="true">◐</span><span class="sr">Restricted</span></td></tr>
+<tr><th scope="row">ActMirror</th><td>Editable scene</td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr">Demonstrated</span></td></tr></tbody></table></div>
+<p class="hint">Swipe the table to see all columns.</p>
+</div>
+</div></section>
+<section id="reuse" class="wrap block">
+<div class="reuse">
+<div class="storylist"><p class="eyebrow">Inside the reconstruction</p><h2>One desk, three decisions</h2>
+<div class="decisions">
+<div><button data-step="0" id="step0" aria-expanded="true" aria-controls="text0 panel0">Group the pens with their holder<i data-icon="plus"></i></button><p id="text0">The agent tracks the cup and mouse separately. Hide the hands and move just the holder. All three pens follow.</p></div>
+<div><button data-step="1" id="step1" aria-expanded="false" aria-controls="text1 panel1">Write a finer test<i data-icon="plus"></i></button><p id="text1" hidden>Two recorded frames looked clear. The agent wrote a finer test, found the thumb crossing the mouse between frames and refit the hand. An independent check then found no crossings at 597 samples.</p></div>
+<div><button data-step="2" id="step2" aria-expanded="false" aria-controls="text2 panel2">Follow the wrist in the mouse frame<i data-icon="plus"></i></button><p id="text2" hidden>During the last half-second, the wrist moves a net 339.8 mm in the room, but only 7.0 mm relative to the mouse. The saved tracks let us change the reference frame without running the solver.</p></div>
+</div></div>
+<div class="exhibits">
+<figure id="panel0" aria-labelledby="step0"><div class="media editpanel"><video id="edit" muted playsinline loop data-clip="edit" data-rate=".5" preload="none" poster="media/edit.jpg" aria-label="Fixed view of the desk as the hands disappear and the pen holder moves"></video>
+<button class="circle" aria-label="Play edit" data-controls="edit"><i data-icon="play"></i></button></div>
+</figure>
+<figure id="panel1" hidden aria-labelledby="step1">
+<img src="media/grip.jpg" loading="lazy" alt="The recorded grasp and a close view of the reconstructed hand on the mouse after refitting" width="860" height="340">
+<div class="interval"><i></i><i></i><i></i><i></i><i></i></div><div class="samples"><span>Frame</span>Extra checks<span>Next frame</span></div>
+<figcaption>Input and refitted grasp · Quarter-frame checks</figcaption></figure>
+<figure id="panel2" hidden aria-labelledby="step2"><strong>Displacement from the start of the interval</strong><svg viewBox="0 0 470 225" role="img" aria-label="Net displacement in millimetres over the final half second. The wrist moves 7 millimetres relative to the mouse." class="curve">
+<path d="M38 193H339" stroke="#DCE4EA"/><text x="30" y="197" text-anchor="end">0</text><path d="M38 121H339" stroke="#DCE4EA"/><text x="30" y="125" text-anchor="end">200</text><path d="M38 49H339" stroke="#DCE4EA"/><text x="30" y="53" text-anchor="end">400</text>
+<text x="38" y="217" text-anchor="middle">0 s</text><text x="98" y="217" text-anchor="middle">0.1 s</text><text x="158" y="217" text-anchor="middle">0.2 s</text><text x="218" y="217" text-anchor="middle">0.3 s</text><text x="278" y="217" text-anchor="middle">0.4 s</text><text x="338" y="217" text-anchor="middle">0.5 s</text>
+<g style="color:#0c696c"><polyline pathLength="1" stroke="currentColor" stroke-width="2.8" fill="none" points="38.00,193.00 58.02,189.85 78.01,184.34 98.01,176.19 118.01,165.51 138.00,152.03 158.00,135.55 178.02,117.62 198.01,99.27 218.01,81.43 238.01,66.23 258.00,54.38 278.00,45.24 298.00,38.63 318.02,34.30 338.01,30.96"/><circle cx="338" cy="30.96472" r="3.7" fill="currentColor"/><text x="349" y="26.96472" style="fill:currentColor;font-weight:650">Mouse<tspan x="349" dy="16">450.1 mm</tspan></text></g><g style="color:#665298"><polyline pathLength="1" stroke="currentColor" stroke-width="2.8" fill="none" points="38.00,193.00 58.02,191.36 78.01,188.73 98.01,184.69 118.01,178.87 138.00,170.30 158.00,158.66 178.02,144.85 198.01,129.86 218.01,115.34 238.01,103.09 258.00,93.44 278.00,85.56 298.00,79.22 318.02,74.54 338.01,70.68"/><circle cx="338" cy="70.68496" r="3.7" fill="currentColor"/><text x="349" y="66.68496" style="fill:currentColor;font-weight:650">Wrist<tspan x="349" dy="16">339.8 mm</tspan></text></g><g style="color:#ae4e23"><polyline pathLength="1" stroke="currentColor" stroke-width="2.8" fill="none" points="38.00,193.00 58.02,191.55 78.01,190.10 98.01,188.68 118.01,187.92 138.00,188.23 158.00,189.37 178.02,190.69 198.01,192.13 218.01,192.24 238.01,191.33 258.00,191.00 278.00,190.76 298.00,190.41 318.02,190.42 338.01,190.46"/><circle cx="338" cy="190.4638" r="3.7" fill="currentColor"/><text x="349" y="186.4638" style="fill:currentColor;font-weight:650">Wrist in mouse<tspan x="349" dy="16">7.0 mm</tspan></text></g></svg><a class="link" href="files/supplement.pdf#page=1" target="_blank" rel="noopener">Read the example <i data-icon="go"></i></a></figure>
+</div>
+</div></section>
+<section id="robots" class="tint"><div class="wrap block">
+<div class="split"><div><p class="eyebrow">Robotics</p><h2>From motion to simulation</h2></div>
+<p>Separate tracks let us transfer a tool path while leaving its load free to slip. We add collision shapes, mass and friction in MuJoCo and let contact move the objects.</p></div>
+<div class="robot">
+<div class="media" id="robotPanel">
+<video id="robot" muted playsinline loop preload="none" poster="media/drive.jpg" data-clip="drive" data-rate=".5" aria-label="Continuous execution in MuJoCo"></video>
+<span class="tag" id="speed">½×</span>
+<button class="circle" aria-label="Play simulation" data-controls="robot"><i data-icon="play"></i></button>
+</div>
+<div class="robotcopy"><div class="robotlist" role="group" aria-label="Choose a robot demonstration">
+<button aria-pressed="true">Cup &amp; pitcher</button><button aria-pressed="false">Mouse transfer</button><button aria-pressed="false">Bottle tilt</button><button aria-pressed="false">Carrying a can</button>
+</div><div aria-live="polite"><h3 id="robotTitle"></h3><p id="robotText"></p></div>
+</div></div>
+</div></section>
+<section id="results" class="wrap block">
+<div class="split"><div><p class="eyebrow">Results</p><h2>Hands and objects constrain each other</h2></div>
+<p>Reliable hand estimates anchor the wrist and help locate the grasped object. When the grasp is occluded, the geometry of a cup rim can help correct wrist depth in return.</p></div>
+<h3>Hand reconstruction on ten HOT3D clips</h3>
+<p class="measure">ActMirror achieves the lowest mean camera-space joint error in this comparison (18.27&nbsp;mm). Mean wrist and object surface errors are 18.81&nbsp;mm and 13.15&nbsp;mm, respectively. <span class="nowrap">FAH-L</span> estimates local pose more accurately, with a wrist-relative error of 8.91 mm versus 11.38 mm for ActMirror.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Hand reconstruction. Scroll horizontally for all metrics.">
+<table id="scores"><caption class="sr">Equal-weight means over ten clips. Arrows indicate the preferred direction.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Wrist ↓<small>mm</small></th><th scope="col">MPJPE ↓<small>mm</small></th><th scope="col">Wrist-relative ↓<small>mm</small></th><th scope="col">PCK@50 ↑<small>%</small></th><th scope="col">Coverage ↑<small>%</small></th><th scope="col">PA ↓<small>mm</small></th><th scope="col">Palm ↓<small>degrees</small></th></tr></thead>
+<tbody><tr><th scope="row">EgoHSI3R</th><td>47.93</td><td>49.67</td><td>17.18</td><td>57.23</td><td>97.01</td><td>7.17</td><td>8.97</td></tr>
+<tr><th scope="row">WiLoR</th><td>44.84</td><td>51.60</td><td>20.23</td><td>49.20</td><td>95.28</td><td>6.69</td><td>10.10</td></tr>
+<tr><th scope="row">HaWoR†</th><td>21.39</td><td>19.62</td><td>12.55</td><td>93.16</td><td>95.28</td><td>5.42</td><td>6.39</td></tr>
+<tr><th scope="row">FAH-L</th><td>20.69</td><td>21.38</td><td><strong>8.91</strong></td><td>94.93</td><td><strong>100.00</strong></td><td><strong>4.58</strong></td><td><strong>4.88</strong></td></tr>
+<tr><th scope="row">ActMirror</th><td><strong>18.81</strong></td><td><strong>18.27</strong></td><td>11.38</td><td><strong>98.03</strong></td><td><strong>100.00</strong></td><td>5.55</td><td>6.34</td></tr></tbody></table></div>
+<p class="hint">Swipe for local pose, coverage and the remaining metrics.</p>
+<p class="note">† HaWoR uses its camera-space temporal stage. Errors use detected hands. Coverage and PCK@50 include misses. Each clip counts equally. <a href="files/paper.pdf#page=6" target="_blank" rel="noopener">Protocol and results in the paper <i data-icon="go"></i></a></p>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="foot"><a class="logo" href="#top"><img src="media/mark.svg" alt="" width="33" height="33">ActMirror</a>
+<a href="files/paper.pdf" target="_blank" rel="noopener">Paper <i data-icon="go"></i></a><a href="files/supplement.pdf" target="_blank" rel="noopener">Supplement <i data-icon="go"></i></a>
+<button data-film>Watch film <i data-icon="play"></i></button></div>
+<details id="credits"><summary>Credits and demonstration sources<i data-icon="plus"></i></summary>
+<p>The desk, box and pitcher examples and the three programmed controllers use HOT3D reconstructions. The capsule sequence comes from H2O. The spatula and the two learned policies use a separate demonstration. The ActMirror results above use hand-priority guidance. The visual examples come from separate runs.</p>
+<p>Hand representations and estimates use MANO and FAH-L. Robot simulations use MuJoCo with Panda and Allegro models. See the <a href="files/paper.pdf#page=9" target="_blank" rel="noopener">paper references</a> and <a href="files/supplement.pdf#page=3" target="_blank" rel="noopener">simulation details</a> for attribution and scope.</p>
+</details></div></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="bar"><h2 id="dialogTitle"></h2><button class="quit" aria-label="Close"><i data-icon="plus"></i></button></div><div id="content"></div></dialog>
+</body></html>
