@@ -91,7 +91,7 @@
 </section>
 <section id="method" class="tint"><div class="wrap block">
 <div class="split"><div><p class="eyebrow">Method</p><h2>A solver for each scene</h2></div>
-<p>The agent decides which motions to fit together. It can call an expert, write its own solver, then revise the geometry or code when a new view reveals an error.</p></div>
+<p>The agent chooses which motions to fit together. It can call a hand expert, write a solver and revise the geometry or code after inspecting a new view. Each object keeps its own track.</p></div>
 <figure class="method">
 <div class="figure"><img src="media/fig2.webp" loading="lazy" alt="Optional skills, pose and geometry tools, and a programmable workspace support a multimodal agent. The agent checks the fit, revises it and exports an editable scene on a shared timeline."></div>
 <figcaption><span>An independent reader can reopen the scene and check the motion without running the solver.</span></figcaption>
@@ -120,7 +120,7 @@
 <div class="storylist"><p class="eyebrow">Inside the reconstruction</p><h2>One desk, three decisions</h2>
 <div class="decisions">
 <div><button data-step="0" id="step0" aria-expanded="true" aria-controls="text0 panel0">Group the pens with their holder<i data-icon="plus"></i></button><p id="text0">The agent tracks the cup and mouse separately. Hide the hands and move just the holder. All three pens follow.</p></div>
-<div><button data-step="1" id="step1" aria-expanded="false" aria-controls="text1 panel1">Write a finer test<i data-icon="plus"></i></button><p id="text1" hidden>Two recorded frames looked clear. The agent wrote a finer test, found the thumb crossing the mouse between frames and refit the hand. An independent check then found no crossings at 597 samples.</p></div>
+<div><button data-step="1" id="step1" aria-expanded="false" aria-controls="text1 panel1">Write a finer test<i data-icon="plus"></i></button><p id="text1" hidden>The thumb crossed the mouse between two frames that looked clear. The agent wrote a finer test and refitted the hand. An independent check found no further crossings between the right hand and mouse at 597 samples.</p></div>
 <div><button data-step="2" id="step2" aria-expanded="false" aria-controls="text2 panel2">Follow the wrist in the mouse frame<i data-icon="plus"></i></button><p id="text2" hidden>During the last half-second, the wrist moves a net 339.8 mm in the room, but only 7.0 mm relative to the mouse. The saved tracks let us change the reference frame without running the solver.</p></div>
 </div></div>
 <div class="exhibits">
@@ -153,9 +153,9 @@
 </div></section>
 <section id="results" class="wrap block">
 <div class="split"><div><p class="eyebrow">Results</p><h2>Hands and objects constrain each other</h2></div>
-<p>Reliable hand estimates anchor the wrist and help locate the grasped object. When the grasp is occluded, the geometry of a cup rim can help correct wrist depth in return.</p></div>
+<p>A reliable wrist helps locate a hidden handle. The reverse works too. During a handoff, the fingertips around a tumbler rim helped correct wrist depth even though the wrist already lined up in the image.</p></div>
 <h3>Hand reconstruction on ten HOT3D clips</h3>
-<p class="measure">ActMirror achieves the lowest mean camera-space joint error in this comparison (18.27&nbsp;mm). Mean wrist and object surface errors are 18.81&nbsp;mm and 13.15&nbsp;mm, respectively. <span class="nowrap">FAH-L</span> estimates local pose more accurately, with a wrist-relative error of 8.91 mm versus 11.38 mm for ActMirror.</p>
+<p class="measure">ActMirror covered all 2,516 eligible hand frames and achieved the lowest mean camera-space joint error in this comparison, 18.27&nbsp;mm against 21.38&nbsp;mm for <span class="nowrap">FAH-L</span>. The gain was in hand placement. FAH-L had the lowest wrist-relative error. All 20 designated objects passed independent edit tests.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Hand reconstruction. Scroll horizontally for all metrics.">
 <table id="scores"><caption class="sr">Equal-weight means over ten clips. Arrows indicate the preferred direction.</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Wrist ↓<small>mm</small></th><th scope="col">MPJPE ↓<small>mm</small></th><th scope="col">Wrist-relative ↓<small>mm</small></th><th scope="col">PCK@50 ↑<small>%</small></th><th scope="col">Coverage ↑<small>%</small></th><th scope="col">PA ↓<small>mm</small></th><th scope="col">Palm ↓<small>degrees</small></th></tr></thead>
@@ -192,7 +192,7 @@
 <li class="next"><span aria-hidden="true">○</span><span class="sr">Planned. </span>Direct motion retargeting to robots by the agent</li>
 </ul></details>
 <details id="credits"><summary>Credits and licenses<i data-icon="plus"></i></summary>
-<p>We thank the creators of <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> (Banerjee et al.), <a href="https://taeinkwon.com/projects/h2o/">H2O</a> (Kwon et al.) and <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a> (Fan et al.). The capsule sequence uses H2O. The press example appears in the paper. The desk, box, pitcher, bottle and spatula use HOT3D. The ten-clip results use hand-priority guidance. The demonstrations come from separate runs.</p>
+<p>We thank the creators of <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> (Banerjee et al.), <a href="https://taeinkwon.com/projects/h2o/">H2O</a> (Kwon et al.) and <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a> (Fan et al.). The capsule sequence uses H2O. The press example appears in the paper. The desk, box, pitcher, bottle and spatula use HOT3D. The ten-clip scores use hand-priority guidance. The videos illustrate the workflow in separate runs.</p>
 <p>HOT3D images from Meta Platforms Technologies, LLC were rectified, cropped, labeled and paired with rendered views. The sequence images and our adaptations of them retain <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Evaluation uses hand annotations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See the <a href="https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf">dataset terms</a> for the separate object-model restrictions.</p>
 <p>We acknowledge FAH-L, Ultralytics YOLOv8, Meta’s SAM 3D Body and DINOv3, MANO, Blender and MuJoCo Menagerie. The simulations use Panda and Allegro models. See the <a href="licenses/FAH-WEIGHTS-LICENSE.txt">FAH weights license</a>, <a href="licenses/CREDITS.txt">media credits</a> and <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
 </details>
