@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Tianyu Xiong, Yi Lu, Qiu Shen, Xun Cao">
 <title>ActMirror: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos</title>
-<meta name="description" content="An open-ended agent reconstructs a complete, editable 3D workspace and its synchronized hand and object motion from one video.">
+<meta name="description" content="ActMirror turns one video of a human demonstration into an editable 3D workspace with hand and object motion that robots can reuse in simulation.">
 <meta property="og:title" content="ActMirror: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos">
-<meta property="og:description" content="Inspect a grasp from another angle, edit the scene or reuse object motion in robot simulation.">
+<meta property="og:description" content="Inspect a grasp from another angle, edit the scene, and see how robots learn from the recovered motion.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://bear-ty.github.io/ActMirror_page/">
 <meta property="og:url" content="https://bear-ty.github.io/ActMirror_page/">
@@ -17,7 +17,7 @@
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/touch.png">
 <link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=f4aa7c2e"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">Skip to project</a>
@@ -85,12 +85,12 @@
 
 <section id="method" class="block">
 <h2>How does the agent <span class="word-ice">reconstruct a scene?</span></h2>
-<p class="sub">The agent decides what to track together. It can call a hand model, write a solver and inspect the result from another angle. When the fit fails, it can change the geometry, the motion or the code.</p>
+<p class="sub">A hand estimator gives the coding agent a starting point. The agent decides what to track together, writes a solver and inspects the scene from new angles. What it sees can lead it to revise the geometry, the solver or even the test itself.</p>
 <figure class="method" tabindex="0" aria-label="Agent workflow. On a narrow screen, scroll sideways to follow each step."><img src="media/fig2.webp" loading="lazy" alt="An open-ended agent harness combines reconstruction skills, optional tools and a programmable workspace. The agent checks the fit, revises it and exports a scene and synchronized motion."></figure><p class="drag-note">Swipe across the figure to follow the agent.</p>
 <div id="reuse"><div class="reuse">
 <div class="storylist"><h3>One desk, three decisions.</h3>
 <div class="decisions">
-<div><button data-step="0" id="step0" aria-expanded="true" aria-controls="text0 panel0">Group the pens with their holder<i data-icon="plus"></i></button><p id="text0">The agent tracks the cup and mouse separately. Hide the hands and move just the holder. All three pens follow.</p></div>
+<div><button data-step="0" id="step0" aria-expanded="true" aria-controls="text0 panel0">Group the pens with their holder<i data-icon="plus"></i></button><p id="text0">Hide the hands and move the pen holder. The three pens follow, while the patterned cup and mouse stay put. Each object keeps its own trajectory.</p></div>
 <div><button data-step="1" id="step1" aria-expanded="false" aria-controls="text1 panel1">Look between frames<i data-icon="plus"></i></button><p id="text1" hidden>The thumb crossed the mouse between two frames that looked clear. The agent wrote a finer test and refitted the hand. An independent check found no further crossings between the right hand and mouse at 597 samples.</p></div>
 <div><button data-step="2" id="step2" aria-expanded="false" aria-controls="text2 panel2">Measure motion relative to the mouse<i data-icon="plus"></i></button><p id="text2" hidden>During the last half-second, the wrist moves a net 339.8 mm in the room, but only 7.0 mm relative to the mouse. The two tracks let us measure how closely the hand follows the object.</p></div>
 </div></div>
@@ -112,7 +112,7 @@
 
 <section class="block" id="robots">
 <h2>What can a <span class="word-ice">robot reuse?</span></h2>
-<p class="sub">We use object paths to coordinate two arms and train robots to carry a load. After we add collision shapes, mass and friction in MuJoCo, the robots move objects through contact.</p>
+<p class="sub">A robot can follow the path of an object even when it grasps it differently. In MuJoCo, we use these paths to coordinate two arms, train policies across layouts and combine motion from one video with geometry from another.</p>
 <div class="robot">
 <div class="media" id="robotPanel">
 <video id="robot" muted playsinline loop preload="none" poster="media/drive.jpg" data-media="drive" data-rate=".5" aria-label="Continuous execution in MuJoCo"></video>
@@ -128,13 +128,13 @@
     <div><dt>Reconstructed shell</dt><dd><span aria-hidden="true" style="--lo:99%;--hi:100%"></span>99–100%</dd></div>
     <div><dt>Flattened shell</dt><dd><span aria-hidden="true" style="--lo:87%;--hi:90%"></span>87–90%</dd></div>
   </dl>
-  <small>With the same motions and views, a matching elliptical cylinder reached 100%. <a href="files/supplement.pdf#page=4" target="_blank" rel="noopener">Table S4 ↗</a></small>
+  <small>A shape-matched elliptical cylinder reached 100% with the same training views and motions. <a href="files/supplement.pdf#page=4" target="_blank" rel="noopener">Table S4 ↗</a></small>
 </figure></div>
 </div></div>
 </section>
 <section id="results" class="block">
 <h2>Hands and objects <span class="word-ice">guide each other.</span></h2>
-<p class="sub">A reliable wrist helps locate a hidden handle. During a handoff, the fingertips around a tumbler rim helped the agent correct wrist depth even when the hand already lined up in the image.</p>
+<p class="sub">A reliable hand pose helps locate an object hidden by the fingers. The object can also reveal errors in the hand. During a handoff, the wrist looked right in the video, but fitting the fingers around the tumbler’s rim revealed how far it had to move in depth.</p>
 <div id="capabilities"><h3>What can each reconstruction method deliver?</h3>
 <p>ActMirror separates moving objects from the surfaces that support them. All 20 objects in the study passed independent edit tests. <a href="files/paper.pdf#page=3" target="_blank" rel="noopener">Table 1</a> compares what each approach recovers, from object appearance and moving parts to task metadata linking actions to objects.</p>
 <div class="legend"><span><b>✓</b> Demonstrated</span><span><b>◐</b> Partial support</span><span><b>–</b> Unreported</span></div>
@@ -153,7 +153,7 @@
 <p class="hint">Swipe the table to see all columns.</p>
 </div>
 <div class="measurements"><h3>Hand reconstruction on ten HOT3D clips</h3>
-<p class="measure">ActMirror reconstructed all 2,516 eligible hand frames. Mean camera-space joint error fell from 21.38&nbsp;mm with FAH-L to 18.27&nbsp;mm with ActMirror. The share of joints within 50&nbsp;mm of their reference positions rose from 94.93% to 98.03%.</p>
+<p class="measure">Across 2,516 eligible hand frames, ActMirror reduced mean camera-space joint error from 21.38&nbsp;mm with FAH-L to 18.27&nbsp;mm. The number of hand frames with a mean joint error above 100&nbsp;mm fell from 17 to zero.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Hand reconstruction. Scroll horizontally for all metrics.">
 <table id="scores"><caption class="sr">Equal-weight means over ten clips. Arrows indicate the preferred direction.</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Wrist ↓<small>mm</small></th><th scope="col">MPJPE ↓<small>mm</small></th><th scope="col">Wrist-relative ↓<small>mm</small></th><th scope="col">PCK@50 ↑<small>%</small></th><th scope="col">Coverage ↑<small>%</small></th><th scope="col">PA ↓<small>mm</small></th><th scope="col">Palm ↓<small>degrees</small></th></tr></thead>
@@ -164,7 +164,7 @@
 <tr><th scope="row">ActMirror</th><td><strong>18.81</strong></td><td><strong>18.27</strong></td><td>11.38</td><td><strong>98.03</strong></td><td><strong>100.00</strong></td><td>5.55</td><td>6.34</td></tr></tbody></table></div>
 <p class="hint">Swipe for local pose, coverage and the remaining metrics.</p>
 <p class="note">† HaWoR uses its camera-space temporal stage. Errors use detected hands. Coverage and PCK@50 include misses. Each clip counts equally.</p>
-<p class="measure">Across ten HOT3D clips, the full object silhouettes reached 78.49% IoU in two held-out views. Hand–object contact timing reached 92.34% IoU, matching both the hand and the frame for each object. <a href="files/paper.pdf#page=6" target="_blank" rel="noopener">Joint reconstruction results in Table 3</a></p></div>
+<p class="measure">Across ten HOT3D clips, object silhouettes reached 78.49% IoU in two held-out views and hand–object contact timing reached 92.34% IoU. Final checks found no mesh intersections in 5,037 hand–object pairs at the recorded instants. <a href="files/paper.pdf#page=6" target="_blank" rel="noopener">Joint reconstruction results in Table 3</a></p></div>
 </section></main>
 <footer><div class="foot"><a class="id" href="#top"><img src="media/icon.svg" width="29" height="29" alt="">ActMirror</a><a href="files/paper.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/bear-ty/ActMirror" target="_blank" rel="noopener">Code</a><a href="files/supplement.pdf" target="_blank" rel="noopener">Supplement</a><a href="#top">Back to top ↑</a></div>
 <div class="resources">
@@ -187,7 +187,7 @@
 <li class="next"><span aria-hidden="true">○</span><span class="sr">Planned. </span>Direct motion retargeting to robots by the agent</li>
 </ul></details>
 <details id="credits"><summary>Credits and licenses<i data-icon="plus"></i></summary>
-<p>We thank the creators of <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> (Banerjee et al.), <a href="https://taeinkwon.com/projects/h2o/">H2O</a> (Kwon et al.) and <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a> (Fan et al.). The capsule sequence uses H2O. The press example appears in the paper. The desk, box, tumbler, cup, pitcher, bottle and spatula examples use HOT3D. The ten-clip scores use hand-priority guidance. The videos illustrate the workflow in separate runs.</p>
+<p>We thank the creators of <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> (Banerjee et al.), <a href="https://taeinkwon.com/projects/h2o/">H2O</a> (Kwon et al.) and <a href="https://arctic.is.tue.mpg.de/">ARCTIC</a> (Fan et al.). The capsule sequence uses H2O. The press example appears in the paper. The desk, box, tumbler, cup, pitcher, bottle and spatula examples use HOT3D.</p>
 <p>HOT3D images from Meta Platforms Technologies, LLC were rectified, cropped, labeled and paired with rendered views. The sequence images and our adaptations of them retain <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Evaluation uses hand annotations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See the <a href="https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf">dataset terms</a> for the separate object-model restrictions.</p>
 <p>We acknowledge FAH-L, Ultralytics YOLOv8, Meta’s SAM 3D Body and DINOv3, MANO, Blender and MuJoCo Menagerie. The simulations use Panda and Allegro models. See the <a href="licenses/FAH-WEIGHTS-LICENSE.txt">FAH weights license</a>, <a href="licenses/CREDITS.txt">media credits</a> and <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>. Inter and Inter Tight are used under the SIL Open Font License. See the <a href="fonts/inter-OFL.txt">Inter</a> and <a href="fonts/intertight-OFL.txt">Inter Tight</a> notices.</p>
 </details>
