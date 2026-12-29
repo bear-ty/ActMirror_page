@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+ActMirror. Tianyu Xiong, Yi Lu, Qiu Shen and Xun Cao. Nanjing University.
+
+00:00:03.000 --> 00:00:08.000
+One camera records two hands bringing a pitcher to a cup. A mirror reveals the reconstruction.
+
+00:00:08.000 --> 00:00:13.000
+The agent models the cup and pitcher separately. Each object has its own shape and motion.
+
+00:00:13.000 --> 00:00:14.967
+The hand takes the pitcher by its handle.
+
+00:00:14.967 --> 00:00:18.000
+A new viewpoint reveals the alignment of the spout and the rim.
+
+00:00:18.000 --> 00:00:23.000
+The agent groups three pens with their holder. The glasses stay on the desk.
+
+00:00:23.000 --> 00:00:28.167
+Part of a finger crosses the wall of a box. The agent checks the mesh edges and refits the hand.
+
+00:00:28.167 --> 00:00:33.167
+Four more demonstrations transition from the recorded view to an editable scene.
+
+00:00:33.167 --> 00:00:38.167
+One video gives us a pen holder’s shape. A second shows the same vessel being lifted as a tumbler.
+
+00:00:38.167 --> 00:00:43.000
+A Panda policy trained with both lifts the tumbler using one view, camera azimuth and a target pose.
+
+00:00:43.000 --> 00:00:46.000
+The cup and pitcher paths guide two arms in simulation.
+
+00:00:46.000 --> 00:00:51.800
+In MuJoCo, a programmed controller drives the robot to the table. The cup starts in hand.
+
+00:00:51.800 --> 00:00:54.300
+The free gripper reaches for the pitcher.
+
+00:00:54.300 --> 00:00:56.500
+A closer replay shows the gripper closing on the handle.
+
+00:00:56.500 --> 00:00:57.667
+The robot lifts the pitcher and brings it above the cup.
+
+00:00:57.667 --> 00:01:00.633
+The robot tilts the pitcher. The simulation tests alignment without liquid.
+
+00:01:00.633 --> 00:01:04.500
+ActMirror. Turning human demonstrations into worlds robots can learn from.

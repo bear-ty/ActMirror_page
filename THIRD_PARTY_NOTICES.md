@@ -20,3 +20,9 @@
 We thank the Blender, FFmpeg, MuJoCo and [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) contributors. The research demonstrations use the [Franka Emika Panda](https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda) and [Wonik Allegro Hand](https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro). The robot demonstrations include programmed control and policies trained downstream. They are separate from the reconstruction interface.
 
 See the [image credits](licenses/CREDITS.txt) and the model notices provided with the [Panda](licenses/PANDA-LICENSE.txt) and [Allegro](licenses/ALLEGRO-LICENSE.txt) demonstrations.
+
+## Typography and film
+
+The site and the film use Inter and Inter Tight, distributed under the SIL Open Font License 1.1. The [Inter license](fonts/inter-OFL.txt) and [Inter Tight license](fonts/intertight-OFL.txt) accompany the fonts.
+
+The edited film includes a separate studio view of the reconstructed vessels, a held pose inspected from another angle, and a closer replay of the simulated gripper. The pen holder and tumbler depict the same object in two recordings. The mobile dual-arm example uses programmed control and begins with the cup already held. The separate Panda tumbler sequence shows a policy trained in simulation. All sound effects were synthesized for this film.

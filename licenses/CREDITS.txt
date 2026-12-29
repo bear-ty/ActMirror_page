@@ -6,7 +6,7 @@ Prithviraj Banerjee et al. HOT3D: Hand and Object Tracking in 3D from Egocentric
 Provider: Meta Platforms Technologies, LLC. Agreement dated May 29, 2024.
 https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf
 
-The human RGB examples of the pitcher, desk, bowl, box, keyboard, spoon and spatula use HOT3D. Modifications include rectification, temporal selection, cropping, resizing, labels, matched renderings, split views and montage. HOT3D sequence images, and our adaptations of those images, remain under CC BY-SA 4.0.
+The human RGB examples of the cup, pitcher, tumbler, desk, bowl, box, keyboard, spoon and spatula use HOT3D. Modifications include rectification, temporal selection, cropping, resizing, labels, matched renderings, split views and montage. HOT3D sequence images, and our adaptations of those images, remain under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 HOT3D hand annotations used for evaluation have separate CC BY-NC-SA 4.0 terms.
 https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -33,3 +33,8 @@ https://github.com/google-deepmind/mujoco_menagerie
 See PANDA-LICENSE.txt and ALLEGRO-LICENSE.txt in this directory for the robot model notices. No robot model package is included.
 
 These materials do not imply endorsement. Third-party rights are reserved under their respective terms. A license on ActMirror software or text does not relicense third-party images, models, datasets, names or marks.
+
+Project film
+ActMirror. Tianyu Xiong, Yi Lu, Qiu Shen and Xun Cao. Nanjing University.
+The film includes paired views of HOT3D and H2O sequences, independent object renders, an alternative camera on a fixed reconstruction, a cross-section of a box grasp, and contact-based simulations. The cup and pitcher are posed separately in the product view. Trajectories in the two-arm graphic come from the recorded episode. The gripper close-up replays the grasp. Sound effects are original and synthesized.
+Typefaces: Inter and Inter Tight, The Inter Project Authors, SIL Open Font License 1.1. License files accompany the typefaces.
