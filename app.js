@@ -54,36 +54,48 @@ function fit(){
  const sy=Math.min(h-sh,Math.max(0,Math.round(h*y-sh/2)));
  crop=[Math.round((w-sw)/2),sy,sw,sh];
  for(const box of [original,recon]){box.width=sw;box.height=sh}
- prism.width=sw+22;prism.height=sh+22;drawn=false;paint();
+ prism.width=sw+28;prism.height=sh+28;drawn=false;paint();
 }
+// Each glass surface refracts the two halves of the same decoded frame.
+// Narrow strips approximate a rounded lens without CPU pixel reads or a GPU context.
 function optics(){
  if(!drawn||!original.width||!original.height||!recon.width||!recon.height)return;
  const w=original.width,h=original.height,x=Math.round(+slider.value*.01*w);
- const side=Math.max(2,Math.min(17,Math.round(w*.027)));
- // The rim bends the last few pixels of the picture back onto the bezel.
- const pad=11;
+ const pad=14;
+ // Reflected edges reach under the curved corners. Zoom changes with distance to the glass edge.
  edge.save();edge.translate(pad,pad);
+ edge.drawImage(original,-pad,-pad,w+pad*2,h+pad*2);
+ edge.drawImage(recon,x,0,Math.max(1,w-x),h,x,-pad,Math.max(1,w-x)+pad,h+pad*2);
  for(const [surface,offset,len] of [[original,0,x],[recon,x,w-x]]){
   if(!len)continue;
-  edge.save();edge.translate(0,h*2);edge.scale(1,-1);
-  edge.drawImage(surface,offset,h-10,len,10,offset,h-pad,len,pad);
-  edge.restore();
   edge.save();edge.scale(1,-1);
-  edge.drawImage(surface,offset,0,len,10,offset,0,len,pad);
+  for(const [dy,dh,sy,sh] of [[0,4,0,2],[4,6,2,7],[10,4,9,14]]){
+   edge.drawImage(surface,offset,sy,len,sh,offset,dy,len,dh);
+   edge.drawImage(surface,offset,h-sy-sh,len,sh,offset,-h-dy-dh,len,dh)
+  }
   edge.restore()
  }
  edge.save();edge.scale(-1,1);
- edge.drawImage(x===0?recon:original,0,0,side,h,0,-pad,pad,h+pad*2);
- edge.drawImage(x===w?original:recon,w-side,0,side,h,-w-pad,-pad,pad,h+pad*2);
+ for(const [dx,dw,sx,sw] of [[0,4,0,2],[4,6,2,7],[10,4,9,14]]){
+  edge.drawImage(x===0?recon:original,sx,0,sw,h,dx,-pad,dw,h+pad*2);
+  edge.drawImage(x===w?original:recon,w-sx-sw,0,sw,h,-w-dx-dw,-pad,dw,h+pad*2)
+ }
  edge.restore();edge.restore();
- const l=Math.max(0,Math.min(w-side,x-side)),r=Math.max(0,Math.min(w-side,x));
- mirror.save();mirror.translate(18,0);mirror.scale(-1,1);
- mirror.drawImage(original,l,0,side,h,0,0,9,360);
- mirror.drawImage(recon,r,0,side,h,9,0,9,360);mirror.restore();
- // Reversed local reflections slide under the polished handle as it moves.
- chrome.save();chrome.translate(76,76);chrome.scale(-1,-1);
- chrome.drawImage(original,Math.max(x-100,0),.27*h,100,h*.46,0,0,38,76);
- chrome.drawImage(recon,Math.min(x,w-100),.27*h,100,h*.46,38,0,38,76);
+ const bound=(p,len)=>Math.max(0,Math.min(w-len,p));
+ // A cylinder refracts the nearest strip from each side, reversing the image at the rim.
+ for(const [t,n,sample,len] of [[0,7,0,2],[7,4,2,3],[11,3,5,6],[14,2,11,7]]){
+  mirror.drawImage(original,bound(x+sample,len),0,len,h,16+t,0,n,360);
+  mirror.drawImage(recon,bound(x-sample-len,len),0,len,h,16-t-n,0,n,360);
+ }
+ // Clear central lens with a stronger bend around the perimeter.
+ const radius=Math.max(12,w*.045);
+ chrome.save();chrome.translate(72,72);
+ for(const [r,z] of [[73,1.6],[67,1.11],[62,.90],[56,.79],[48,.74]]){
+  const a=radius*z;
+  chrome.beginPath();chrome.arc(0,0,r,0,Math.PI*2);chrome.clip();
+  chrome.drawImage(original,bound(x-a,a),h/2-a,a,a*2,-72,-72,72,144);
+  chrome.drawImage(recon,bound(x,a),h/2-a,a,a*2,0,-72,72,144)
+ }
  chrome.restore()
 }
 function showTime(){
