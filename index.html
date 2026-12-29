@@ -112,7 +112,7 @@
 
 <section class="block" id="robots">
 <h2>What can a <span class="word-ice">robot reuse?</span></h2>
-<p class="sub">A robot can follow both a cup and a pitcher, or control a tool while its load stays free to slip. For these demonstrations we add collision shapes, mass and friction in MuJoCo.</p>
+<p class="sub">We use object paths to coordinate two arms and train robots to carry a load. After we add collision shapes, mass and friction in MuJoCo, the robots move objects through contact.</p>
 <div class="robot">
 <div class="media" id="robotPanel">
 <video id="robot" muted playsinline loop preload="none" poster="media/drive.jpg" data-media="drive" data-rate=".5" aria-label="Continuous execution in MuJoCo"></video>
@@ -120,8 +120,16 @@
 <button class="circle" aria-label="Play simulation" data-controls="robot"><i data-icon="play"></i></button>
 </div>
 <div class="robotcopy"><div class="robotlist" role="group" aria-label="Choose a robot demonstration">
-<button aria-pressed="true">Cup &amp; pitcher</button><button aria-pressed="false">Tumbler lift</button><button aria-pressed="false">Mouse transfer</button><button aria-pressed="false">Bottle tilt</button><button aria-pressed="false">Carrying a can</button>
-</div><div aria-live="polite"><h3 id="robotTitle"></h3><p id="robotText"></p></div>
+<button aria-pressed="true">Cup &amp; pitcher</button><button id="tumbler-lift" aria-pressed="false">Tumbler lift</button><button aria-pressed="false">Mouse transfer</button><button aria-pressed="false">Bottle tilt</button><button aria-pressed="false">Carrying a can</button>
+</div><div aria-live="polite"><h3 id="robotTitle"></h3><p id="robotText"></p>
+<figure class="lift-result" id="liftResult" hidden>
+  <figcaption>Task completion <small>100 held-out layouts · 3 training runs</small></figcaption>
+  <dl>
+    <div><dt>Reconstructed shell</dt><dd><span aria-hidden="true" style="--lo:99%;--hi:100%"></span>99–100%</dd></div>
+    <div><dt>Flattened shell</dt><dd><span aria-hidden="true" style="--lo:87%;--hi:90%"></span>87–90%</dd></div>
+  </dl>
+  <small>With the same motions and views, a matching elliptical cylinder reached 100%. <a href="files/supplement.pdf#page=4" target="_blank" rel="noopener">Table S4 ↗</a></small>
+</figure></div>
 </div></div>
 </section>
 <section id="results" class="block">

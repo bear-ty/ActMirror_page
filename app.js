@@ -24,7 +24,7 @@ for(const node of all('.link,.frame,.glassbutton,.robotlist button')){
 }
 const robotCases=[
  ['drive','Mobile dual arm · Programmed','The robot starts with the cup in hand. It drives 1.24 m to the table, lifts the pitcher and tilts it 73° from vertical. To clear the cup rim we raised the path by 35 mm. During the final tilt, the spout projects within 22 mm of the center of the opening.'],
- ['tumbler','Panda · Learned policy','The same vessel holds pens in one video and is lifted in another. We combine the holder geometry with the lift trajectory to train a policy. From an open gripper, it uses a single simulated view, camera azimuth and a target pose to pick up the tumbler.'],
+ ['tumbler','One vessel, two videos','We train a Panda arm using the shape of a pen holder from one video and the motion of the same vessel from another. Starting with an open gripper, it uses one simulated silhouette, the camera angle and a goal to grasp the tumbler and move it into place.'],
  ['mouse','Panda · Programmed','The gripper starts open, approaches the mouse and closes. The recovered path guides a 457 mm transfer. The gripper still holds the mouse at the end.'],
  ['bottle','Allegro · Programmed','The four-finger hand starts with the capped bottle in its grasp. A virtual wrist tilts it over the bowl, bringing the cap closer to the center.'],
  ['policies','Panda and Allegro · Learned policies','Two policies learned from variations of a recovered spatula path. The Panda arm and the Allegro hand on a virtual wrist start with the handle already in their grasp. Only contact supports the can.']
@@ -231,13 +231,18 @@ function showRobot(n){
  select(all('.robotlist button'),n);
  $('#robotTitle').textContent=title;$('#robotText').textContent=text;
  $('#robotPanel').dataset.view=k;
+ $('#liftResult').hidden=k!=='tumbler';
  r.setAttribute('aria-label',title+'. '+text);
  if(r.dataset.media===k)return;
  r.pause();held.delete(r);requested.delete(r);
  r.dataset.media=k;r.poster='media/'+k+'.jpg';r.defaultPlaybackRate=.5;r.src='media/'+k+'.mp4';r.load();
  reconcile()
 }
-all('.robotlist button').forEach((b,i)=>b.onclick=()=>showRobot(i));showRobot(0);
+const robotButtons=all('.robotlist button');
+robotButtons.forEach((b,i)=>b.onclick=()=>showRobot(i));
+const liftIndex=robotButtons.indexOf($('#tumbler-lift'));
+showRobot(location.hash==='#tumbler-lift'?liftIndex:0);
+addEventListener('hashchange',()=>{if(location.hash==='#tumbler-lift')showRobot(liftIndex)});
 const steps=all('.decisions button');
 steps.forEach((b,i)=>b.onclick=()=>{
  steps.forEach((btn,k)=>{btn.setAttribute('aria-expanded',String(k===i));$('#text'+k).hidden=$('#panel'+k).hidden=k!==i});
