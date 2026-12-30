@@ -1,5 +1,6 @@
 ActMirror | Image, recording and model credits
-Tianyu Xiong, Yi Lu, Qiu Shen and Xun Cao · Nanjing University
+Tianyu Xiong, Yi Lu, Qiu Shen* and Xun Cao · Nanjing University
+*Corresponding author
 
 HOT3D
 Prithviraj Banerjee et al. HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos. CVPR 2025. https://facebookresearch.github.io/hot3d/
@@ -36,5 +37,5 @@ These materials do not imply endorsement. Third-party rights are reserved under 
 
 Project film
 ActMirror. Tianyu Xiong, Yi Lu, Qiu Shen and Xun Cao. Nanjing University.
-The film includes paired views of HOT3D and H2O sequences, independent object renders, an alternative camera on a fixed reconstruction, a cross-section of a box grasp, and contact-based simulations. The cup and pitcher are posed separately in the product view. Trajectories in the two-arm graphic come from the recorded episode. The gripper close-up replays the grasp. Sound effects are original and synthesized.
+The film includes paired views of HOT3D and H2O sequences, independent object renders, an alternative camera on a fixed reconstruction, a cross-section of a box grasp, and contact-based simulations. The cup and pitcher are posed separately in the product view. Trajectories in the two-arm graphic come from the recorded episode. The gripper close-up replays the grasp.
 Typefaces: Inter and Inter Tight, The Inter Project Authors, SIL Open Font License 1.1. License files accompany the typefaces.

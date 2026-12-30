@@ -25,4 +25,4 @@ See the [image credits](licenses/CREDITS.txt) and the model notices provided wit
 
 The site and the film use Inter and Inter Tight, distributed under the SIL Open Font License 1.1. The [Inter license](fonts/inter-OFL.txt) and [Inter Tight license](fonts/intertight-OFL.txt) accompany the fonts.
 
-The edited film includes a separate studio view of the reconstructed vessels, a held pose inspected from another angle, and a closer replay of the simulated gripper. The pen holder and tumbler depict the same object in two recordings. The mobile dual-arm example uses programmed control and begins with the cup already held. The separate Panda tumbler sequence shows a policy trained in simulation. All sound effects were synthesized for this film.
+The edited film includes a separate studio view of the reconstructed vessels, a held pose inspected from another angle, and a closer replay of the simulated gripper. The pen holder and tumbler depict the same object in two recordings. The mobile dual-arm example uses programmed control and begins with the cup already held. The separate Panda tumbler sequence shows a policy trained in simulation.

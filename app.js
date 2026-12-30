@@ -14,7 +14,8 @@ menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleNav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
 function select(items,index){items.forEach((n,j)=>n.setAttribute('aria-pressed',String(j===index)))}
-for(const node of all('.link,.frame,.glassbutton,.robotlist button')){
+{
+ const node=$('.frame');
  node.addEventListener('pointermove',e=>{
   if(mediaReduce.matches||e.pointerType==='touch')return;
   const r=node.getBoundingClientRect();
@@ -260,20 +261,3 @@ film.onended=()=>{film.controls=false;film.load();trigger.hidden=false;trigger.i
 new IntersectionObserver(([e])=>{if(e.intersectionRatio<.16&&!film.paused)film.pause()},{threshold:[0,.16]}).observe(cinema);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause();reconcile()});
 mediaReduce.addEventListener('change',()=>{stopped=mediaReduce.matches;requested.clear();reconcile()});
-const copyBib=document.getElementById('copybib');
-let resetBib;
-copyBib.onclick=async()=>{
- const entry=document.getElementById('bibentry');
- clearTimeout(resetBib);
- try {
-  await navigator.clipboard.writeText(entry.textContent);
-  copyBib.textContent='Copied';
- } catch {
-  const sel=window.getSelection(),r=document.createRange();
-  r.selectNodeContents(entry);
-  sel.removeAllRanges();
-  sel.addRange(r);
-  copyBib.textContent='Text selected';
- }
- resetBib=setTimeout(()=>copyBib.textContent='Copy BibTeX',2300);
-};
